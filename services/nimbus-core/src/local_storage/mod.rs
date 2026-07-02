@@ -16,13 +16,13 @@ use std::result::Result;
 use std::sync::Mutex;
 
 #[derive(Debug, Default)]
-pub struct LocalStorageCluster {
+pub struct LocalStorage {
     files: Mutex<Vec<NimbusObject>>,
 }
 
-impl LocalStorageCluster {
-    pub fn new() -> LocalStorageCluster {
-        return LocalStorageCluster {
+impl LocalStorage {
+    pub fn new() -> LocalStorage {
+        return LocalStorage {
             files: Mutex::from(Vec::new()),
         };
     }
@@ -53,7 +53,7 @@ fn get_mata_enum_val(metadata: &MetadataMap, key: &str) -> Result<i32, Status> {
 }
 
 #[tonic::async_trait]
-impl Storage for LocalStorageCluster {
+impl Storage for LocalStorage {
     async fn save(
         &self,
         request: Request<Streaming<PutObjectRequest>>, // Needs to be 'mut' to call stream.message().await

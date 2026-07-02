@@ -11,14 +11,18 @@ use tokio_stream::{Stream, wrappers::ReceiverStream};
 use tonic::{Request, Response, Status, Streaming};
 
 use crate::storage::{NimbusObject, Storage};
+use std::sync::Arc;
 
 #[derive(Default, Debug)]
 pub struct NimbusCoreService<T> {
-    storage: T,
+    storage: Arc<T>,
 }
 
-impl<T: Storage> NimbusCoreService<T> {
-    pub fn new(sn: T) -> NimbusCoreService<T> {
+impl<T> NimbusCoreService<T>
+where
+    T: Storage + Send + 'static,
+{
+    pub fn new(sn: Arc<T>) -> NimbusCoreService<T> {
         Self { storage: sn }
     }
 }
